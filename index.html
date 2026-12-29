@@ -63,6 +63,18 @@
     <section id="tab-conti" class="tab-content active">
       <div id="contiLoading" class="loading-spinner">데이터를 불러오는 중입니다...</div>
 
+      <!-- [메인 화면] 관리자(리더)의 알리는 말 배너 -->
+<div id="leaderBanner" class="leader-banner" style="display: none;">
+  <div class="leader-banner-content">
+    <div class="leader-banner-header">
+      <span id="leaderBannerBadge" class="leader-banner-badge">📢 알리는 말</span>
+      <span id="leaderBannerDate" class="leader-banner-date"></span>
+    </div>
+    <p id="leaderBannerText" class="leader-banner-text"></p>
+  </div>
+  <button type="button" class="leader-banner-close" onclick="closeLeaderBanner()" title="닫기">✕</button>
+</div>
+
       <div id="contiContainer" style="display: none;">
         <!-- 콘티 메인 카드 -->
         <div class="card">
@@ -691,6 +703,33 @@
             <p style="font-size: 0.82rem; color: var(--sub-text);">심야예배, 수련회 등 특별 예배의 콘티와 라인업을 기록합니다.</p>
           </div>
         </div>
+
+        <!-- [관리자 탭] 리더의 알리는 말 배너 설정 -->
+<div class="admin-card" style="margin-top: 16px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    <h4 style="margin: 0; font-size: 0.98rem;">📢 리더의 알리는 말 (메인 배너)</h4>
+    <span id="badgeLeaderBannerStatus" style="font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 12px; background: #e2e8f0; color: #475569;">비활성 (OFF)</span>
+  </div>
+
+  <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; cursor: pointer; margin-bottom: 12px;">
+    <input type="checkbox" id="chkLeaderBannerEnabled" onchange="toggleLeaderBannerSwitch(this.checked)" style="width: 16px; height: 16px; accent-color: var(--accent-color, #3b82f6);">
+    <span>메인 화면 상단에 배너 표시하기</span>
+  </label>
+
+  <div id="leaderBannerDetailInputs" style="display: none;">
+    <div style="margin-bottom: 10px;">
+      <label style="display: block; font-size: 0.78rem; color: var(--sub-text); margin-bottom: 4px;">배너 뱃지 문구</label>
+      <input type="text" id="inputLeaderBannerBadge" placeholder="예: 📢 알리는 말, 🎉 새해 인사, 🚀 업데이트" style="width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.85rem;">
+    </div>
+    <div style="margin-bottom: 12px;">
+      <label style="display: block; font-size: 0.78rem; color: var(--sub-text); margin-bottom: 4px;">알리는 내용 (줄바꿈 지원)</label>
+      <textarea id="inputLeaderBannerText" rows="3" placeholder="예: 2027년 새해 복 많이 받으세요! 올 한 해도 더 좋은 아카이브로 보답하겠습니다." style="width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-size: 0.85rem; resize: vertical;"></textarea>
+    </div>
+    <button type="button" class="btn-action btn-primary" onclick="saveLeaderBannerSettings()" style="width: 100%; padding: 9px; font-size: 0.85rem; font-weight: 700;">
+      배너 내용 저장 및 적용
+    </button>
+  </div>
+</div>
 
         <!-- 최고관리자 (SUPER ADMIN) 전용 구역 -->
         <div id="superAdminSection" style="display: none; margin-top: 24px; padding-top: 20px; border-top: 2px dashed var(--accent-color);">
