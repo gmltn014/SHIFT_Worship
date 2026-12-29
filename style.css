@@ -1,0 +1,758 @@
+/* ==========================================================================
+   [01] 폰트 및 테마 변수 (Fonts & CSS Variables)
+   ========================================================================== */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Escoredream';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-4Regular.woff') format('woff');
+  font-weight: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GangwonEdu';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2201-2@1.0/GangwonEdu_OTFLightA.woff') format('woff');
+  font-weight: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NanumSquareRound';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_two@1.0/NanumSquareRound.woff') format('woff');
+  font-weight: normal;
+  font-display: swap;
+}
+
+:root {
+  --app-font: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --card-sub-bg: #f1f5f9;
+  --text-color: #0f172a;
+  --sub-text: #64748b;
+  --border-color: #e2e8f0;
+  --nav-bg: #ffffff;
+  --tab-bg: #f1f5f9;
+  --tab-active-bg: #2563eb;
+  --tab-active-text: #ffffff;
+  --accent-color: #2563eb;
+  --accent-hover: #1d4ed8;
+  --badge-bg: #e0e7ff;
+  --badge-text: #3730a3;
+}
+
+[data-theme="dark"] {
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --card-sub-bg: #0f172a;
+  --text-color: #f8fafc;
+  --sub-text: #94a3b8;
+  --border-color: #334155;
+  --nav-bg: #1e293b;
+  --tab-bg: #334155;
+  --tab-active-bg: #3b82f6;
+  --tab-active-text: #ffffff;
+  --accent-color: #3b82f6;
+  --accent-hover: #60a5fa;
+  --badge-bg: #312e81;
+  --badge-text: #c7d2fe;
+}
+
+/* ==========================================================================
+   [02] 기본 리셋 및 레이아웃 (Reset & Base Layout)
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, button, input, select, textarea {
+  font-family: var(--app-font);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  padding-bottom: 60px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+main {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+/* ==========================================================================
+   [03] 상단 헤더 및 탭 네비게이션 (Header & Tab Nav)
+   ========================================================================== */
+header {
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.brand {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.version-bubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  border-radius: 9999px;
+  padding: 2px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: monospace, -apple-system, sans-serif;
+  cursor: pointer;
+  line-height: 1.2;
+  user-select: none;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.version-bubble:hover {
+  background-color: #bae6fd;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(3, 105, 161, 0.15);
+}
+
+[data-theme="dark"] .version-bubble {
+  background-color: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.settings-open-btn {
+  background-color: var(--tab-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background-color 0.15s;
+}
+
+.settings-open-btn:hover {
+  background-color: var(--border-color);
+}
+
+.tab-container {
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 8px 16px;
+  display: flex;
+  gap: 8px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tab-container::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  background-color: var(--tab-bg);
+  color: var(--text-color);
+  border: 1px solid transparent;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.tab-btn.active {
+  background-color: var(--tab-active-bg);
+  color: var(--tab-active-text);
+  font-weight: 600;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* ==========================================================================
+   [04] 공통 카드, 버튼, 스피너 (Card, Buttons, Spinner)
+   ========================================================================== */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.action-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+
+.btn-action:hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: var(--card-sub-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 24px 0 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.loading-spinner {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--sub-text);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   [05] 탭 1: 이번 주 콘티 & 라인업 (Conti & Session Grid)
+   ========================================================================== */
+.worship-date-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+}
+
+.worship-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.song-box {
+  background-color: var(--card-sub-bg);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.song-box h4 {
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.song-list-content {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.session-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.session-item {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.session-label {
+  font-size: 0.78rem;
+  color: var(--sub-text);
+  font-weight: 600;
+}
+
+.session-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.session-item.highlight {
+  border-color: var(--accent-color);
+  background-color: rgba(37, 99, 235, 0.03);
+}
+
+[data-theme="dark"] .session-item.highlight {
+  background-color: rgba(59, 130, 246, 0.08);
+}
+
+/* ==========================================================================
+   [06] 모달 공통 오버레이 (Modals)
+   ========================================================================== */
+.modal-overlay,
+.maintenance-overlay,
+#maintenanceModal,
+#contiAdminModal,
+#monthLineupModal,
+#sessionScoreModal,
+#settingsModal,
+#memberAdminModal,
+#feedbackAdminModal,
+#updateNoteModal,
+#pushBroadcastModal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.75) !important;
+  backdrop-filter: blur(4px);
+  z-index: 99999 !important;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.modal-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  margin: auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .modal-card {
+    width: 95% !important;
+    max-width: 95% !important;
+    padding: 16px 14px !important;
+  }
+}
+
+/* ==========================================================================
+   [07] 탭 2: 아카이브 아코디언 (Archive)
+   ========================================================================== */
+.archive-item-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s;
+}
+
+.archive-item-header {
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.archive-item-header:hover {
+  background-color: var(--card-sub-bg);
+}
+
+.accordion-toggle-btn {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: var(--sub-text);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.accordion-toggle-btn.open {
+  transform: rotate(180deg);
+}
+
+.archive-item-body {
+  display: none;
+  padding: 0 16px 16px 16px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--card-sub-bg);
+}
+
+.archive-item-body.open {
+  display: block;
+  animation: fadeInBody 0.2s ease-out;
+}
+
+@keyframes fadeInBody {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.members-history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.members-history-item {
+  background: var(--card-bg);
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  font-size: 0.85rem;
+}
+
+.members-history-item span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--sub-text);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   [08] 탭 3: 공지사항 및 태그 (Notice)
+   ========================================================================== */
+.notice-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  position: relative;
+}
+
+.notice-card.pinned {
+  border: 2px solid var(--accent-color);
+}
+
+.notice-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-right: 6px;
+}
+
+.tag-notice { background-color: rgba(16, 185, 129, 0.15); color: #059669; }
+.tag-schedule { background-color: rgba(239, 68, 68, 0.15); color: #dc2626; }
+.tag-update { background-color: rgba(59, 130, 246, 0.15); color: #2563eb; }
+.tag-ui { background-color: rgba(245, 158, 11, 0.15); color: #d97706; }
+.tag-general { background-color: var(--card-sub-bg); color: var(--sub-text); }
+
+[data-theme="dark"] .tag-notice { color: #34d399; }
+[data-theme="dark"] .tag-schedule { color: #f87171; }
+[data-theme="dark"] .tag-update { color: #60a5fa; }
+[data-theme="dark"] .tag-ui { color: #fbbf24; }
+
+.border-notice { border-left: 4px solid #10b981; }
+.border-schedule { border-left: 4px solid #ef4444; }
+.border-update { border-left: 4px solid #3b82f6; }
+.border-ui { border-left: 4px solid #f59e0b; }
+
+/* ==========================================================================
+   [09] 탭 4: SHIFT 명단 (Members - 명단 확인 전용)
+   ========================================================================== */
+.member-cat-btn {
+  background-color: var(--card-sub-bg);
+  color: var(--sub-text);
+  border: 1px solid var(--border-color);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.member-cat-btn.active {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border-color: var(--accent-color);
+}
+
+/* 파트별 테마 색상 */
+.cat-worship { color: #8b5cf6; border-color: #8b5cf6; }
+.badge-worship { background-color: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
+.border-worship { border-left: 4px solid #8b5cf6; }
+
+.cat-session { color: #f43f5e; border-color: #f43f5e; }
+.badge-session { background-color: rgba(244, 63, 94, 0.15); color: #f43f5e; }
+.border-session { border-left: 4px solid #f43f5e; }
+
+.cat-liveops { color: #f59e0b; border-color: #f59e0b; }
+.badge-liveops { background-color: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+.border-liveops { border-left: 4px solid #f59e0b; }
+
+.cat-postprod { color: #06b6d4; border-color: #06b6d4; }
+.badge-postprod { background-color: rgba(6, 182, 212, 0.15); color: #06b6d4; }
+.border-postprod { border-left: 4px solid #06b6d4; }
+
+.member-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.member-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.member-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.member-category-pill {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--card-sub-bg);
+  color: var(--sub-text);
+  text-transform: uppercase;
+}
+
+.member-tag-pill {
+  display: inline-block;
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  margin-right: 4px;
+  margin-top: 4px;
+}
+
+.member-call-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  background: var(--card-sub-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  margin-top: 4px;
+  transition: background-color 0.15s, opacity 0.15s;
+}
+
+.member-call-btn:hover {
+  background: var(--border-color);
+}
+
+/* 생일 D-Day 뱃지 */
+.birthday-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(219, 39, 119, 0.12);
+  color: #db2777;
+  border: 1px solid rgba(219, 39, 119, 0.25);
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  margin-left: 6px;
+}
+
+[data-theme="dark"] .birthday-badge {
+  color: #f472b6;
+  border-color: rgba(244, 114, 182, 0.35);
+}
+
+.birthday-badge.d-day-today {
+  background: #f43f5e;
+  color: #ffffff;
+  border-color: #e11d48;
+  animation: pulse-red 1.5s infinite;
+}
+
+/* ==========================================================================
+   [10] 탭 5: 익명의견함 및 관리자 코멘트 (Feedback & Status)
+   ========================================================================== */
+.status-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.status-received { background-color: rgba(239, 68, 68, 0.15); color: #dc2626; }
+.status-reviewing { background-color: rgba(245, 158, 11, 0.15); color: #d97706; }
+.status-completed { background-color: rgba(16, 185, 129, 0.15); color: #059669; }
+.status-hold { background-color: var(--card-sub-bg); color: var(--sub-text); }
+
+[data-theme="dark"] .status-received { color: #f87171; }
+[data-theme="dark"] .status-reviewing { color: #fbbf24; }
+[data-theme="dark"] .status-completed { color: #34d399; }
+
+.admin-comment-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent-color);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   [11] 알림 벨 및 알림 카드 (Notifications)
+   ========================================================================== */
+.noti-badge-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 9px;
+  height: 9px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  border: 2px solid var(--nav-bg);
+  animation: pulse-red 1.5s infinite;
+  display: none;
+}
+
+@keyframes pulse-red {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.noti-item-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.noti-item-card.latest-noti {
+  border-left: 4px solid #ef4444;
+  background: rgba(239, 68, 68, 0.04);
+}
+
+/* ==========================================================================
+   [12] 기도제목 피드 (Prayer Feed)
+   ========================================================================== */
+.prayer-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.prayer-card.intercessory {
+  border: 2px solid #ef4444;
+  background: rgba(239, 68, 68, 0.04);
+}
+
+.prayer-comments-wrap {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prayer-comment-item {
+  background: var(--card-sub-bg);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
