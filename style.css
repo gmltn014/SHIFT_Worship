@@ -1103,3 +1103,75 @@ html[data-theme="dark"] body.theme-sepia {
   --text-color: #faebd7 !important;
   --sub-text: #b8a690 !important;
 }
+
+/* ==========================================================================
+   메인 화면: 관리자(리더)의 알리는 말 배너
+   ========================================================================== */
+.leader-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: var(--card-sub-bg, rgba(59, 130, 246, 0.08));
+  border: 1px solid var(--border-color, rgba(59, 130, 246, 0.25));
+  border-left: 4px solid var(--accent-color, #3b82f6);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.leader-banner-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.leader-banner-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.leader-banner-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-color, #3b82f6);
+  color: #fff;
+}
+
+.leader-banner-date {
+  font-size: 0.72rem;
+  color: var(--sub-text, #64748b);
+}
+
+.leader-banner-text {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-color);
+  white-space: pre-wrap;
+  word-break: keep-all;
+}
+
+.leader-banner-close {
+  background: none;
+  border: none;
+  color: var(--sub-text, #64748b);
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+.leader-banner-close:hover {
+  opacity: 1;
+}
