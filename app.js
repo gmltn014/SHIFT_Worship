@@ -4949,6 +4949,174 @@ async function loadMaintenanceAdminState() {
 }
 
 /* ==========================================================================
+   [29-1] 관리자(리더)의 알리는 말 배너 시스템 (site_settings 테이블 공유)
+   ========================================================================== */
+const LEADER_BANNER_CONFIG_KEY = 'shift_leader_banner_config';
+
+// 1. 메인 화면 진입 시 배너 불러오기 및 표시
+async function loadLeaderBanner() {
+  const bannerEl = document.getElementById('leaderBanner');
+  if (!bannerEl) return;
+
+  let config = null;
+
+  if (typeof supabaseClient !== 'undefined' && supabaseClient) {
+    try {
+      const { data } = await supabaseClient
+        .from('site_settings')
+        .select('*')
+        .eq('key', 'leader_banner')
+        .maybeSingle();
+
+      if (data && data.value) {
+        config = typeof data.value === 'string' ? JSON.parse(data.value) : data.value;
+      }
+    } catch (e) {
+      console.warn('DB 리더 배너 조회 실패, 로컬 캐시 조회:', e);
+    }
+  }
+
+  if (!config) {
+    try {
+      config = JSON.parse(localStorage.getItem(LEADER_BANNER_CONFIG_KEY) || 'null');
+    } catch (e) {}
+  }
+
+  if (!config || !config.enabled || !config.message || !config.message.trim()) {
+    bannerEl.style.display = 'none';
+    return;
+  }
+
+  const badgeEl = document.getElementById('leaderBannerBadge');
+  const dateEl = document.getElementById('leaderBannerDate');
+  const textEl = document.getElementById('leaderBannerText');
+
+  if (badgeEl) badgeEl.innerText = config.badge || '📢 알리는 말';
+  if (textEl) textEl.innerText = config.message;
+  if (dateEl) {
+    dateEl.innerText = config.updatedAt ? config.updatedAt.split('T')[0] : '';
+  }
+
+  bannerEl.style.display = 'flex';
+}
+
+function closeLeaderBanner() {
+  const bannerEl = document.getElementById('leaderBanner');
+  if (bannerEl) bannerEl.style.display = 'none';
+}
+
+// 2. 관리자 탭: 스위치 On/Off 토글
+function toggleLeaderBannerSwitch(isEnabled) {
+  const detailBox = document.getElementById('leaderBannerDetailInputs');
+  const badge = document.getElementById('badgeLeaderBannerStatus');
+
+  if (badge) {
+    if (isEnabled) {
+      badge.innerText = '노출 중 (ON)';
+      badge.style.background = '#dcfce7';
+      badge.style.color = '#166534';
+      if (detailBox) detailBox.style.display = 'block';
+    } else {
+      badge.innerText = '비활성 (OFF)';
+      badge.style.background = '#e2e8f0';
+      badge.style.color = '#475569';
+      if (detailBox) detailBox.style.display = 'none';
+      saveLeaderBannerSettings(false);
+    }
+  }
+}
+
+// 3. 배너 설정 저장 (Supabase site_settings + 로컬 캐시)
+async function saveLeaderBannerSettings(forceEnabledState = null) {
+  const chk = document.getElementById('chkLeaderBannerEnabled');
+  const isEnabled = forceEnabledState !== null ? forceEnabledState : (chk ? chk.checked : false);
+
+  const badgeVal = document.getElementById('inputLeaderBannerBadge')?.value.trim() || '📢 알리는 말';
+  const messageVal = document.getElementById('inputLeaderBannerText')?.value.trim() || '';
+
+  if (isEnabled && !messageVal) {
+    alert('배너에 표시할 문구를 입력해 주세요.');
+    return;
+  }
+
+  const config = {
+    enabled: isEnabled,
+    badge: badgeVal,
+    message: messageVal,
+    updatedAt: new Date().toISOString()
+  };
+
+  localStorage.setItem(LEADER_BANNER_CONFIG_KEY, JSON.stringify(config));
+
+  if (typeof supabaseClient !== 'undefined' && supabaseClient) {
+    try {
+      const { error } = await supabaseClient
+        .from('site_settings')
+        .upsert({
+          key: 'leader_banner',
+          value: config,
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'key' });
+
+      if (error) throw error;
+    } catch (e) {
+      console.warn('DB 배너 저장 실패(로컬 적용):', e);
+    }
+  }
+
+  await loadLeaderBanner();
+  alert(isEnabled ? '✅ 알리는 말 배너가 메인 화면에 적용되었습니다.' : '✅ 알리는 말 배너가 비활성화되었습니다.');
+}
+
+// 4. 관리자 탭 열릴 때 최신 배너 설정값 불러오기
+async function loadLeaderBannerAdminState() {
+  let config = null;
+
+  if (typeof supabaseClient !== 'undefined' && supabaseClient) {
+    try {
+      const { data } = await supabaseClient
+        .from('site_settings')
+        .select('*')
+        .eq('key', 'leader_banner')
+        .maybeSingle();
+
+      if (data && data.value) {
+        config = typeof data.value === 'string' ? JSON.parse(data.value) : data.value;
+      }
+    } catch (e) {}
+  }
+
+  if (!config) {
+    try {
+      config = JSON.parse(localStorage.getItem(LEADER_BANNER_CONFIG_KEY) || 'null');
+    } catch (e) {}
+  }
+
+  if (config) {
+    const isEnabled = Boolean(config.enabled);
+    const chk = document.getElementById('chkLeaderBannerEnabled');
+    if (chk) chk.checked = isEnabled;
+
+    const badgeInput = document.getElementById('inputLeaderBannerBadge');
+    const textInput = document.getElementById('inputLeaderBannerText');
+    const detailBox = document.getElementById('leaderBannerDetailInputs');
+    const badge = document.getElementById('badgeLeaderBannerStatus');
+
+    if (badgeInput && config.badge) badgeInput.value = config.badge;
+    if (textInput && config.message) textInput.value = config.message;
+
+    if (badge) {
+      badge.innerText = isEnabled ? '노출 중 (ON)' : '비활성 (OFF)';
+      badge.style.background = isEnabled ? '#dcfce7' : '#e2e8f0';
+      badge.style.color = isEnabled ? '#166534' : '#475569';
+    }
+    if (detailBox) {
+      detailBox.style.display = isEnabled ? 'block' : 'none';
+    }
+  }
+}
+
+/* ==========================================================================
    [30] SHIFT 찬양팀 재정 & 회계 관리 모듈 (Supabase 연동)
    ========================================================================== */
 let allFinanceRecords = [];
@@ -5526,4 +5694,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof checkUnreadNotifications === 'function') checkUnreadNotifications();
   if (typeof loadFinanceData === 'function') loadFinanceData();
   if (typeof applyFont === 'function') applyFont(localStorage.getItem('shift_font') || 'Pretendard');
+  if (typeof loadLeaderBanner === 'function') loadLeaderBanner();
+  if (typeof loadLeaderBannerAdminState === 'function') loadLeaderBannerAdminState();
 });
